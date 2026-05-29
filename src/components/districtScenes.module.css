@@ -1,0 +1,97 @@
+.sceneStack {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+}
+
+.quickCaptureBar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.quickCaptureBarExpanded {
+  padding-top: 8px;
+}
+
+.quickCaptureInput {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+  resize: none;
+  min-height: 36px;
+}
+
+.quickCaptureBtn {
+  flex-shrink: 0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.quickCaptureBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 灵感区 · 科技风输入条 */
+.quickCaptureBarNeon {
+  border-top: 1px solid rgba(140, 120, 255, 0.2);
+}
+
+.quickCaptureBarNeon .quickCaptureInput {
+  border: 1px solid rgba(140, 180, 255, 0.3);
+  background: rgba(20, 15, 45, 0.5);
+  color: rgba(230, 225, 255, 0.95);
+}
+
+.quickCaptureBarNeon .quickCaptureInput::placeholder {
+  color: rgba(180, 170, 220, 0.45);
+}
+
+.quickCaptureBarNeon .quickCaptureBtn {
+  border: 1px solid rgba(160, 120, 255, 0.45);
+  background: rgba(100, 60, 180, 0.25);
+  color: rgba(240, 230, 255, 0.95);
+}
+
+.quickCaptureBarNeon .quickCaptureBtn:hover:not(:disabled) {
+  background: rgba(120, 80, 200, 0.4);
+}
+
+/* 叠在插画上的浅色变体（保留兼容） */
+.quickCaptureBarGarden {
+  border-top: none;
+  padding: 5px 6px;
+  background: rgba(255, 252, 248, 0.72);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+}
+
+.quickCaptureBarGarden .quickCaptureInput {
+  border: none;
+  background: transparent;
+  color: rgba(40, 50, 35, 0.92);
+}
+
+.quickCaptureBarGarden .quickCaptureBtn {
+  border: none;
+  background: rgba(70, 110, 60, 0.18);
+  color: rgba(40, 60, 38, 0.9);
+}

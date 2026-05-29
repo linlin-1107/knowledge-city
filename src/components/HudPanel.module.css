@@ -1,0 +1,107 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 12px;
+  border: 1px solid var(--kc-border, rgba(140, 210, 255, 0.2));
+  background: var(--kc-panel, rgba(14, 24, 42, 0.82));
+  backdrop-filter: blur(14px);
+  flex-shrink: 0;
+}
+
+.panelGrow {
+  flex: 1;
+  min-height: 0;
+}
+
+.panelCollapsed {
+  flex: 0 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  width: 100%;
+  text-align: left;
+}
+
+.header:hover {
+  background: rgba(120, 200, 255, 0.06);
+  border-radius: 12px 12px 0 0;
+}
+
+.toggleIcon {
+  font-size: 10px;
+  color: rgba(180, 230, 255, 0.5);
+  flex-shrink: 0;
+  width: 12px;
+}
+
+.title {
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(180, 230, 255, 0.55);
+  flex: 1;
+  min-width: 0;
+}
+
+.badge {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(191, 232, 240, 0.18);
+  color: rgba(180, 230, 255, 0.75);
+  flex-shrink: 0;
+}
+
+.sizeBtn {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(140, 210, 255, 0.22);
+  background: rgba(8, 26, 46, 0.5);
+  color: rgba(200, 230, 255, 0.75);
+  font-size: 10px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+}
+
+.sizeBtn:hover {
+  border-color: var(--kc-accent, #6ee7ff);
+}
+
+.body {
+  padding: 0 12px 12px;
+  overflow: auto;
+  min-height: 0;
+}
+
+.bodySm {
+  max-height: 100px;
+}
+
+.bodyMd {
+  max-height: 200px;
+}
+
+.bodyLg {
+  max-height: min(420px, 48vh);
+}
+
+.panelGrow .body {
+  max-height: none;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+}

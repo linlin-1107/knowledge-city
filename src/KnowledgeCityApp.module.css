@@ -1,0 +1,559 @@
+.shell {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #050910;
+  color: var(--kc-text, #eaf3ff);
+}
+
+.shell[data-density='airy'] {
+  --hud-gap: 10px;
+}
+
+.shell[data-density='cozy'] {
+  --hud-gap: 6px;
+}
+
+.banner {
+  position: relative;
+  z-index: 50;
+  padding: 8px 14px;
+  background: rgba(120, 60, 30, 0.85);
+  color: #fff5e8;
+  font-size: 13px;
+  text-align: center;
+}
+
+.banner code {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* 初版烛龙 logo：左上角品牌条（与 Tauri / 浏览器预览壳共用） */
+.brandBar {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 200, 120, 0.22);
+  background: rgba(8, 14, 28, 0.72);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+.brandBarBelowBanner {
+  top: 52px;
+}
+
+.brandLogo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(255, 220, 160, 0.25);
+}
+
+.brandTitle {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(255, 236, 210, 0.95);
+}
+
+.cityWrap {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  bottom: 0;
+  left: 12px;
+  z-index: 1;
+}
+
+.guide {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%);
+  z-index: 45;
+  width: min(420px, 92vw);
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 220, 160, 0.35);
+  background: rgba(12, 18, 32, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 80px rgba(0, 10, 24, 0.55);
+}
+
+.guideTitle {
+  margin: 0 0 8px;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+}
+
+.guideBody {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(230, 240, 255, 0.82);
+}
+
+.guideSkin {
+  margin: 12px 0 14px;
+  font-size: 12px;
+  color: rgba(255, 214, 140, 0.85);
+  letter-spacing: 0.06em;
+}
+
+.hudColumn {
+  position: absolute;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hud-gap, 8px);
+  overflow: auto;
+  pointer-events: none;
+}
+
+.hudColumn > * {
+  pointer-events: auto;
+}
+
+.hudLeft {
+  left: 12px;
+  top: 58px;
+  bottom: 12px;
+  width: var(--hud-left-w, 320px);
+  max-width: min(420px, 42vw);
+}
+
+.hudRight {
+  right: 12px;
+  top: 12px;
+  bottom: 12px;
+  width: var(--hud-right-w, 300px);
+  max-width: min(360px, 40vw);
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: rgba(180, 230, 255, 0.45);
+}
+
+.rootLine {
+  margin: 0 0 10px;
+  font-size: 11px;
+  word-break: break-all;
+  color: rgba(210, 235, 255, 0.75);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.btn {
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(150, 210, 255, 0.25);
+  background: rgba(8, 26, 46, 0.55);
+  color: var(--kc-text, #eaf3ff);
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--kc-accent, #6ee7ff);
+}
+
+.btnPrimary {
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(255, 212, 120, 0.45);
+  background: rgba(70, 46, 14, 0.55);
+  color: var(--kc-text, #eaf3ff);
+  cursor: pointer;
+}
+
+.btnPrimary:hover {
+  border-color: rgba(255, 230, 160, 0.65);
+}
+
+.searchRow {
+  display: flex;
+  gap: 8px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(140, 200, 255, 0.2);
+  background: rgba(4, 14, 28, 0.65);
+  color: inherit;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 52px;
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: rgba(200, 230, 255, 0.65);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.chip {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  border: 1px solid rgba(140, 220, 255, 0.25);
+  background: rgba(16, 48, 72, 0.45);
+  color: inherit;
+  cursor: pointer;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.mini {
+  margin: 6px 0;
+  font-size: 11px;
+  color: rgba(200, 220, 240, 0.55);
+}
+
+.growthBar {
+  height: 4px;
+  margin: 0 0 8px;
+  border-radius: 999px;
+  background: rgba(255, 200, 120, 0.15);
+  overflow: hidden;
+}
+
+.growthFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ff9a4d, #ffd28a);
+  transition: width 0.35s ease;
+}
+
+.growthHint {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(255, 236, 210, 0.65);
+}
+
+.chat {
+  flex: 1;
+  overflow: auto;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bubbleUser,
+.bubbleDragon {
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.bubbleUser {
+  align-self: flex-end;
+  border: 1px solid rgba(110, 231, 255, 0.35);
+  background: rgba(12, 48, 68, 0.55);
+}
+
+.bubbleDragon {
+  align-self: flex-start;
+  border: 1px solid rgba(255, 212, 120, 0.28);
+  background: rgba(26, 22, 12, 0.55);
+}
+
+.bubbleRole {
+  font-family: ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: rgba(200, 220, 240, 0.45);
+  margin-bottom: 4px;
+}
+
+.dragonRow {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.dragonRow .textarea {
+  flex: 1;
+  min-width: 0;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.listBtn {
+  flex: 1;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(120, 200, 255, 0.15);
+  background: rgba(8, 28, 48, 0.45);
+  color: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.uploadTime {
+  font-size: 10px;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+.uploadTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uploadDistrict {
+  font-size: 10px;
+  opacity: 0.55;
+}
+
+.linkBtn,
+.delBtn {
+  flex-shrink: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(140, 220, 255, 0.2);
+  background: rgba(8, 30, 50, 0.55);
+  color: inherit;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.delBtn {
+  border-color: rgba(255, 140, 140, 0.35);
+  width: 28px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(4, 10, 20, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal {
+  width: min(520px, 100%);
+  max-height: 78vh;
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(150, 210, 255, 0.22);
+  background: rgba(14, 22, 38, 0.94);
+  padding: 18px 20px;
+}
+
+/* 阅读 PDF / 大图时加宽弹层 */
+.modalReader {
+  width: min(960px, 98vw);
+  max-height: 90vh;
+}
+
+.modal h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.pdfFrame {
+  display: block;
+  width: 100%;
+  height: min(72vh, 680px);
+  margin: 0 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.readerImg {
+  display: block;
+  max-width: 100%;
+  max-height: min(68vh, 640px);
+  margin: 0 auto 14px;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.readerHint {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(230, 238, 255, 0.82);
+}
+
+.readerActions {
+  margin-bottom: 12px;
+}
+
+.noteDetails {
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: rgba(200, 215, 240, 0.85);
+}
+
+.noteDetails summary {
+  cursor: pointer;
+  letter-spacing: 0.04em;
+}
+
+.notePre {
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.55;
+  max-height: 52vh;
+  overflow: auto;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.watchList {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 120px;
+  overflow: auto;
+  font-size: 11px;
+}
+
+.watchItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.watchPath {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgba(200, 215, 240, 0.88);
+}
+
+.projectItem {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.projectMeta {
+  display: block;
+  font-size: 10px;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+
+.subList {
+  list-style: none;
+  margin: 4px 0 0 8px;
+  padding: 0;
+}
+
+.subListBtn {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: rgba(200, 230, 255, 0.78);
+  font-size: 11px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.subListBtn:hover {
+  color: rgba(230, 245, 255, 0.95);
+}
+
+@media (max-width: 900px) {
+  .hudLeft,
+  .hudRight {
+    max-width: 46vw;
+  }
+
+  .hudLeft {
+    top: 52px;
+    max-height: 38vh;
+  }
+
+  .hudRight {
+    max-height: 42vh;
+  }
+}

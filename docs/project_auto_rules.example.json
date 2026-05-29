@@ -1,0 +1,23 @@
+{
+  "scan_roots": ["Desktop", "Documents", "Downloads"],
+  "rules": [
+    {
+      "pattern": "*客户项目*",
+      "title": "客户项目",
+      "status": "active",
+      "tags": ["客户", "项目"]
+    },
+    {
+      "pattern": "*合同*",
+      "title": "合同与方案",
+      "status": "in_progress",
+      "tags": ["合同", "交付"]
+    },
+    {
+      "pattern": "*归档*",
+      "title": "归档暂存",
+      "status": "in_progress",
+      "tags": ["归档", "暂存"]
+    }
+  ]
+}

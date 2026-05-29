@@ -1,0 +1,156 @@
+.sceneRoot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #3d5c38;
+}
+
+/* ── 插画视觉层 ── */
+.artLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.artImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.02);
+  animation: artBreath 28s ease-in-out infinite alternate;
+}
+
+@keyframes artBreath {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+.artGrain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dimVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(12, 20, 14, 0);
+  backdrop-filter: blur(0);
+  transition:
+    background 0.45s ease,
+    backdrop-filter 0.45s ease;
+}
+
+.dimVeilOn {
+  background: rgba(10, 18, 12, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+/* ── 交互层：仅轮廓与角标 ── */
+.hitLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+.landmark {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.35s ease;
+}
+
+.landmarkFaded {
+  opacity: 0.55;
+}
+
+.landmarkActive {
+  opacity: 1;
+}
+
+.hitArea {
+  fill: rgba(255, 255, 255, 0.001);
+  stroke: none;
+  transition: fill 0.2s ease;
+}
+
+.landmark:hover .hitArea,
+.landmarkActive .hitArea {
+  fill: rgba(255, 255, 255, 0.04);
+}
+
+.glowStroke {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition:
+    stroke 0.28s ease,
+    stroke-width 0.28s ease,
+    filter 0.28s ease,
+    opacity 0.28s ease;
+  opacity: 0;
+}
+
+.landmark:hover .glowStroke,
+.landmarkActive .glowStroke {
+  opacity: 1;
+  stroke-width: 3;
+}
+
+.glowWorking {
+  stroke: rgba(255, 230, 160, 0.92);
+  filter: drop-shadow(0 0 8px rgba(255, 210, 100, 0.75));
+}
+
+.glowInspiration {
+  stroke: rgba(255, 220, 130, 1);
+  filter: drop-shadow(0 0 10px rgba(255, 190, 80, 0.85)) drop-shadow(0 0 22px rgba(255, 160, 60, 0.35));
+}
+
+.glowMaintenance {
+  stroke: rgba(190, 245, 220, 0.92);
+  filter: drop-shadow(0 0 8px rgba(140, 220, 180, 0.65));
+}
+
+.glowExile {
+  stroke: rgba(210, 195, 235, 0.85);
+  filter: drop-shadow(0 0 8px rgba(160, 140, 200, 0.55));
+}
+
+.countBadge {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.landmark:hover .countBadge,
+.landmarkActive .countBadge {
+  opacity: 1;
+}
+
+.badgeBg {
+  fill: rgba(255, 252, 245, 0.88);
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1;
+}
+
+.badgeText {
+  font-size: 12px;
+  font-weight: 700;
+  fill: rgba(50, 70, 45, 0.9);
+}

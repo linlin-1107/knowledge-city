@@ -1,0 +1,215 @@
+/* 城市画布三层：底层 WebGL（CityWorldShader）+ 中层建筑 + 顶层 HUD（App） */
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  overflow: hidden;
+  background: #0a1218;
+}
+
+.edgeLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.edgeLine {
+  stroke: rgba(90, 110, 130, 0.35);
+  stroke-width: 0.35;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.15));
+}
+
+.edgeLineGolden {
+  stroke: rgba(212, 168, 90, 0.65);
+  stroke-width: 0.42;
+  filter: drop-shadow(0 0 4px rgba(255, 200, 120, 0.35));
+}
+
+.tilesLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.projectLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.projectPin {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  max-width: 140px;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px 12px 12px 4px;
+  background: rgba(200, 218, 245, 0.92);
+  color: rgba(35, 42, 52, 0.92);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 8px 20px rgba(40, 55, 75, 0.28);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.projectPinProgress {
+  background: rgba(246, 220, 200, 0.95);
+  box-shadow:
+    0 0 0 2px rgba(255, 180, 120, 0.45),
+    0 8px 20px rgba(120, 80, 40, 0.22);
+}
+
+.projectPinSelected {
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 0 4px rgba(120, 140, 200, 0.55),
+    0 12px 24px rgba(55, 70, 90, 0.28);
+}
+
+.projectPin:hover {
+  transform: translate(-50%, -52%) scale(1.04);
+}
+
+.projectPinTitle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.projectPinMeta {
+  font-size: 8px;
+  opacity: 0.75;
+  letter-spacing: 0.05em;
+}
+
+.tile {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  border-radius: 14px;
+  color: rgba(35, 42, 52, 0.92);
+  background: var(--tile-face, #f6dcc8);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.65) inset,
+    0 10px 22px rgba(40, 55, 75, 0.22);
+  filter: drop-shadow(0 6px 14px rgba(30, 45, 65, 0.35))
+    drop-shadow(0 2px 4px rgba(255, 255, 255, 0.12));
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+  animation: tileRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tile:hover {
+  transform: translate(-50%, -50%) translateY(-3px) scale(1.03);
+  filter: drop-shadow(0 10px 22px rgba(30, 50, 80, 0.42))
+    drop-shadow(0 0 12px rgba(255, 255, 255, 0.2))
+    saturate(1.06);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 16px 32px rgba(55, 70, 90, 0.28);
+}
+
+.tile:focus-visible {
+  outline: 2px solid rgba(120, 150, 200, 0.85);
+  outline-offset: 3px;
+}
+
+.tileSelected {
+  filter: drop-shadow(0 8px 20px rgba(80, 110, 160, 0.45))
+    drop-shadow(0 0 14px rgba(180, 210, 255, 0.35));
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 0 4px rgba(120, 140, 200, 0.55),
+    0 14px 28px rgba(55, 70, 90, 0.24);
+}
+
+.tileSearch {
+  filter: drop-shadow(0 6px 16px rgba(200, 160, 60, 0.4))
+    drop-shadow(0 0 10px rgba(255, 220, 140, 0.45));
+  box-shadow:
+    0 0 0 2px rgba(255, 214, 120, 0.95),
+    0 12px 26px rgba(120, 90, 40, 0.22);
+}
+
+.tileTitle {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.tileMeta {
+  font-size: 9px;
+  opacity: 0.72;
+  letter-spacing: 0.06em;
+}
+
+.empty {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  text-align: center;
+  padding: 22px 28px;
+  border-radius: 18px;
+  max-width: min(360px, 88vw);
+  color: rgba(48, 56, 68, 0.82);
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 18px 48px rgba(70, 90, 110, 0.12);
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+}
+
+.emptyHint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+@keyframes tileRise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

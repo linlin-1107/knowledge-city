@@ -1,0 +1,127 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.emptyHint {
+  margin: 0;
+  padding: 12px 4px;
+  font-size: 12px;
+  line-height: 1.55;
+  opacity: 0.65;
+}
+
+.moreHint {
+  font-size: 11px;
+  opacity: 0.5;
+  padding: 4px 8px;
+}
+
+.card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.cardTitle {
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.cardMeta {
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+.cardHighlight {
+  box-shadow: 0 0 0 2px rgba(255, 214, 100, 0.45) !important;
+}
+
+/* 养护 · 自然暖色 */
+.cardMaintenance {
+  border-radius: 14px;
+  background: rgba(255, 252, 240, 0.78);
+  backdrop-filter: blur(10px);
+  border-color: rgba(100, 160, 80, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 4px 16px rgba(60, 100, 40, 0.08);
+  color: rgba(40, 60, 35, 0.92);
+}
+
+.cardMaintenance:hover {
+  border-color: rgba(100, 180, 80, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 0 16px rgba(100, 180, 80, 0.2);
+}
+
+/* 项目 · 建筑冷色 */
+.cardWorking {
+  border-radius: 8px;
+  background: rgba(240, 245, 252, 0.82);
+  backdrop-filter: blur(10px);
+  border-color: rgba(140, 170, 210, 0.4);
+  box-shadow:
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+    0 2px 12px rgba(20, 40, 80, 0.1);
+  color: rgba(30, 45, 65, 0.94);
+}
+
+.cardWorking:hover {
+  border-color: rgba(100, 160, 240, 0.55);
+  box-shadow: 0 0 14px rgba(100, 160, 240, 0.18);
+}
+
+/* 灵感 · 科技霓虹 */
+.cardInspiration {
+  border-radius: 16px;
+  background: rgba(40, 30, 70, 0.45);
+  backdrop-filter: blur(12px);
+  border-color: rgba(120, 200, 255, 0.35);
+  box-shadow:
+    0 0 12px rgba(140, 100, 255, 0.15),
+    inset 0 0 20px rgba(100, 80, 200, 0.08);
+  color: rgba(230, 225, 255, 0.95);
+}
+
+.cardInspiration:hover {
+  border-color: rgba(180, 120, 255, 0.55);
+  box-shadow: 0 0 20px rgba(160, 100, 255, 0.28);
+}
+
+/* 放逐 · 荒原石碑 */
+.cardExile {
+  border-radius: 10px;
+  background: rgba(80, 70, 60, 0.42);
+  backdrop-filter: blur(6px);
+  border: 1px dashed rgba(100, 85, 70, 0.5);
+  opacity: 0.72;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.12);
+  color: rgba(220, 210, 200, 0.85);
+}
+
+.cardExile:hover {
+  opacity: 0.95;
+  border-style: solid;
+  border-color: rgba(160, 140, 120, 0.5);
+}
